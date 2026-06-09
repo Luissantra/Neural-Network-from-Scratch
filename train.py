@@ -25,6 +25,9 @@ def main():
 
     nnfs.init()
 
+    # Fijar semilla aleatoria para reproducibilidad
+    np.random.seed(42)
+
     print("Cargando el dataset Fashion MNIST...")
     X, y, X_test, y_test = create_data_mnist('data')
 
@@ -47,6 +50,13 @@ def main():
     np.random.shuffle(keys)
     X = X[keys]
     y = y[keys]
+
+    # Separar un conjunto de validación (10% de los datos) para evitar fugas de datos
+    val_samples = int(len(X) * 0.1)
+    X_val = X[:val_samples]
+    y_val = y[:val_samples]
+    X = X[val_samples:]
+    y = y[val_samples:]
 
     print(f"Configurando el modelo ({args.size})...")
     model = Model()
@@ -89,7 +99,11 @@ def main():
     # Inicializamos el recolector para grabar frames de la animación
     collector = TrainingCollector(record_every=50)
 
-    model.train(X, y, validation_data=(X_test, y_test), epochs=epochs, batch_size=128, print_every=100, callback=collector, epoch_callback=collector.on_epoch_end)
+    model.train(X, y, validation_data=(X_val, y_val), epochs=epochs, batch_size=128, print_every=100, callback=collector, epoch_callback=collector.on_epoch_end)
+
+    print("\nEvaluando el modelo en el conjunto de prueba (Test Set)...")
+    test_loss, test_acc = model.evaluate(X_test, y_test, batch_size=128)
+    print(f"Resultados finales Test Set - Pérdida: {test_loss:.3f}, Precisión: {test_acc:.3f}\n")
 
     # Guardar el modelo entrenado
     print(f"Guardando el modelo entrenado en 'models/{model_name}'...")
