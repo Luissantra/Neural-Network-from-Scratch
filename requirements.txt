@@ -1,0 +1,7 @@
+numpy
+opencv-python
+nnfs
+matplotlib
+manim
+scikit-learn
+scipy
