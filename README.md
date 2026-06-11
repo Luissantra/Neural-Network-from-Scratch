@@ -4,6 +4,8 @@ A clean, from-scratch implementation of a deep neural network library in Python 
 
 This repository demonstrates the core mechanics behind deep learning without relying on major frameworks like TensorFlow or PyTorch. It features a fully functional training pipeline, backpropagation, modern optimizers, and extensive visualization tools to see the network learning in real-time.
 
+![Neural Network Training Flow](assets/network_training.gif)
+
 ## Features
 
 - **Custom Neural Network Engine (`nn/`)**: Contains implementations for `Model`, `Layers` (Dense, Dropout), `Activations` (ReLU, Softmax), `Losses` (Categorical Crossentropy), `Optimizers` (Adam), and `Metrics`.
@@ -64,6 +66,9 @@ This will:
 - Save the trained weights to the `models/` directory.
 - Generate a dynamic GIF showing the backpropagation flow and the loss landscape.
 
+![Training Metrics](assets/training_metrics.png)
+![Loss Landscape](assets/loss_landscape.gif)
+
 ### 2. Running Inference
 
 To test the trained model on an image, use the `predict.py` script. *Note: Ensure you have an image in the `samples/` directory and a trained model in `models/` before running this.*
@@ -73,6 +78,8 @@ python predict.py
 ```
 
 It will output the predicted class and display an interactive visualization showing the active neurons in the network!
+
+![Inference Visualization](assets/inference_visualization.png)
 
 ## Project Structure
 
